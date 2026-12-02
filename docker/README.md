@@ -16,8 +16,8 @@ ros2_control and robot_state_publisher are not started here.
   `revised_planning_server` and `tesseract_planning_conversions` from this
   repository on top of the first stage.
 
-The dependencies are cloned over SSH, so an SSH agent with access to the
-repositories is required during the build.
+The dependencies are cloned over HTTPS from public repositories; no credentials are needed
+during the build.
 
 ```sh
 export CURRENT_UID="$(id -u):$(id -g)"

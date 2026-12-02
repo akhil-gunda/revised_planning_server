@@ -4,8 +4,6 @@ x-build: &build
   context: ..
   dockerfile: docker/Dockerfile
   target: tesseract_ros2_moveit_simple_planning_server
-  ssh:
-    - default
   args:
     CURRENT_UID: ${CURRENT_UID:-1000:1000}
 
