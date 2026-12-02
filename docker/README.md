@@ -3,6 +3,24 @@
 Runs the revised planning server and the trajectory conversion service. MoveIt,
 ros2_control and robot_state_publisher are not started here.
 
+## Workshop quick start
+
+Start the workshop from [`tesseract_docker`](https://github.com/akhil-gunda/tesseract_docker/tree/ros2): its README has every command, from cloning to
+planning and RViz. It uses the compose file of this folder, so you do not run anything here.
+
+What this folder adds to the workshop:
+
+- `revised_planning_server`: the planning server.
+- `trajectory_conversion_service`: runs the package `tesseract_planning_conversions` of this
+  repository, which is built into the same image.
+- `robot_rviz`: RViz with the TesseractWorkbench panel.
+
+Planning requests come from the client, see
+[Workshop quick start](../../revised_planning_client_py/README.md#workshop-quick-start) and
+[Try other examples](../../revised_planning_client_py/README.md#try-other-examples) in its README.
+
+The rest of this page describes running this repository on its own.
+
 ## Images
 
 `Dockerfile` has two stages:

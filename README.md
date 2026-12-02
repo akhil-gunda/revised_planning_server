@@ -20,6 +20,11 @@ The copied server intentionally still uses the XML input and output fields from
 replacing XML serialization incrementally with the typed instruction and
 profile messages.
 
+## Run it
+
+See the [workshop quick start](docker/README.md#workshop-quick-start): mock robot, planning server,
+RViz and a first plan, all in Docker.
+
 ## Converting profiles
 
 ```cpp
