@@ -183,7 +183,7 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 'task_composer_config',
                 default_value=(
-                    'package://tesseract_planning/task_composer/config/'
+                    'package://revised_planning_server/config/'
                     'task_composer_plugins.yaml'
                 ),
             ),
