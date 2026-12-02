@@ -1,9 +1,9 @@
 repositories:
   tesseract_planning_interfaces:
     type: git
-    url: git@github.com:ISW-IPA-Collaboration/tesseract_planning_interfaces.git
-    version: main
+    url: https://github.com/ROS-Industrial-Session-C/tesseract_planning_interfaces.git
+    version: ros2
   tesseract_ros2:
     type: git
-    url: git@github.com:ipa-may/tesseract_ros2.git
+    url: https://github.com/ipa-may/tesseract_ros2.git
     version: fix/fractional-trajectory-time-0.35
