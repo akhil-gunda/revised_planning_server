@@ -68,15 +68,17 @@ RUN \
 USER tesseract
 
 
-# Revised planning server and trajectory conversion service. Robot descriptions
-# are not part of the image; they come from a descriptions image mounted at
-# runtime (see compose.yaml and entrypoint.sh).
+# Revised planning server, trajectory conversion service and kinematics service.
+# Robot descriptions are not part of the image; they come from a descriptions
+# image mounted at runtime (see compose.yaml and entrypoint.sh).
 FROM tesseract_ros2 AS tesseract_ros2_moveit_simple_planning_server
 
 USER root
 
 COPY tesseract_planning_conversions /opt/revised_planning_server/src/tesseract_planning_conversions
 COPY revised_planning_server /opt/revised_planning_server/src/revised_planning_server
+COPY tesseract_planning_kinematics_msgs /opt/revised_planning_server/src/tesseract_planning_kinematics_msgs
+COPY tesseract_planning_kinematics /opt/revised_planning_server/src/tesseract_planning_kinematics
 
 RUN cd /opt/revised_planning_server \
     && source /opt/planning_dependencies/install/setup.bash \

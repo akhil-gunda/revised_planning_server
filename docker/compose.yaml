@@ -81,6 +81,25 @@ services:
       - tesseract_planning_conversions
       - instruction_conversion_service
 
+  # FK, IK and collision checks on a copy of the planning server's environment,
+  # for the planning UI (planning_ui of revised_planning_client_py). It needs the
+  # descriptions for the mesh files of the ghost robots.
+  kinematics_service:
+    <<: *service
+    container_name: revised_planning_server_kinematics
+    hostname: revised_planning_server_kinematics
+    environment:
+      <<: *ros-environment
+      MONITOR_NAMESPACE: ${MONITOR_NAMESPACE:-revised_planning_server}
+    volumes:
+      - *volume-robot-descriptions
+    command:
+      - bash
+      - -c
+      - >-
+        exec ros2 launch tesseract_planning_kinematics kinematics_service.launch.py
+        monitored_namespace:="$${MONITOR_NAMESPACE}"
+
   # RViz with the TesseractWorkbench display. It needs the descriptions too,
   # to load the meshes of the environment published by the planning server.
   robot_rviz:
@@ -90,7 +109,8 @@ services:
     environment:
       <<: *ros-environment
       # Empty: from robot.env of the descriptions image, else the launch file default
-      # (revised_planning_server_monitor.rviz).
+      # (revised_planning_server_monitor.rviz). For the planning UI:
+      # RVIZ_CONFIG_FILE=package://tesseract_planning_kinematics/config/planning_ui.rviz
       RVIZ_CONFIG_FILE: ${RVIZ_CONFIG_FILE:-}
       DISPLAY: ${DISPLAY:?DISPLAY is not set}
       XAUTHORITY: ${XAUTHORITY:?XAUTHORITY is not set}

@@ -13,6 +13,8 @@ What this folder adds to the workshop:
 - `revised_planning_server`: the planning server.
 - `trajectory_conversion_service`: runs the package `tesseract_planning_conversions` of this
   repository, which is built into the same image.
+- `kinematics_service`: FK, IK and collision checks for the web UI (packages
+  `tesseract_planning_kinematics` and `tesseract_planning_kinematics_msgs`).
 - `robot_rviz`: RViz with the TesseractWorkbench panel.
 
 Planning requests come from the client, see

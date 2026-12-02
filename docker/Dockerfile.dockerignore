@@ -4,5 +4,7 @@
 !docker/entrypoint.sh
 !revised_planning_server/
 !tesseract_planning_conversions/
+!tesseract_planning_kinematics_msgs/
+!tesseract_planning_kinematics/
 **/__pycache__
 **/*.py[cod]
