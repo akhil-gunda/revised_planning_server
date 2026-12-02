@@ -1,0 +1,16 @@
+# tesseract::environment::checkTrajectory on the current copy of the planning server's
+# environment, with the active links of the group, as DiscreteContactCheckTask sets it up.
+string group
+string[] joint_names      # the order of the columns of positions
+float64[] positions       # the states one after the other (states x joints)
+# contact_manager_config and collision_check_config; unset values are Tesseract's defaults.
+tesseract_planning_profile_msgs/ContactCheckProfile profile
+uint32 max_contacts       # the closest this many are returned; 0 = 200
+---
+bool success
+string message
+string environment_id     # the scene that was checked
+uint64 revision
+string summary            # ContactTrajectoryResults::condensedSummary()
+uint32 total_contacts     # all that Tesseract reported
+tesseract_planning_kinematics_msgs/TrajectoryContact[] contacts   # in trajectory order

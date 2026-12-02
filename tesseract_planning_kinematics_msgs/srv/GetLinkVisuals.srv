@@ -1,0 +1,6 @@
+# Visual geometry of links, to draw a ghost robot.
+string[] link_names       # empty = all links
+---
+bool success
+string message
+tesseract_planning_kinematics_msgs/LinkVisual[] visuals

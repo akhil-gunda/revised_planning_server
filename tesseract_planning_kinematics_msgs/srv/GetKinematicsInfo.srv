@@ -1,0 +1,8 @@
+# What the planning server has loaded. Ask again when environment_id changes.
+---
+bool success
+string message
+string environment_id     # e.g. simple_ur_cell; changes with the robot
+uint64 revision           # changes with every scene change
+string root_link          # frame of all link poses returned by ComputeFK
+KinematicGroupInfo[] groups

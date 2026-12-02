@@ -1,0 +1,9 @@
+# What the planning server makes of profile messages: every entry is converted to the Tesseract
+# profile and back, with the server's converters. The answer has every setting filled in, with the
+# same entries in the same order. An entry without settings gives the defaults. Fails on a value the
+# server would reject.
+tesseract_planning_profile_msgs/ProfileDictionary profiles
+---
+bool success
+string message
+tesseract_planning_profile_msgs/ProfileDictionary effective

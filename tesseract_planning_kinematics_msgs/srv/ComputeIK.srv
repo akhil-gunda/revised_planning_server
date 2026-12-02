@@ -1,0 +1,19 @@
+# All IK solutions of one group for one TCP pose, with the solver the planner would use.
+string group
+string ik_solver          # empty = the group's default solver
+string working_frame      # empty = the group's base link
+string tcp_frame          # empty = the group's first tip link
+geometry_msgs/Pose pose   # TCP pose in working_frame
+float64[] seed            # group joint order; empty = zeros (as OMPL does). Analytic solvers ignore it
+bool include_redundant    # add the +-2 pi copies, as OMPL and Descartes do
+bool check_collision
+float64 contact_distance  # m
+---
+bool success
+string message
+string ik_solver          # the solver used
+string[] joint_names
+tesseract_planning_kinematics_msgs/IKSolution[] solutions
+# Index of the solution within limits closest to the seed (-1 if none). Without a seed it is
+# the one closest to zeros.
+int32 closest_to_seed

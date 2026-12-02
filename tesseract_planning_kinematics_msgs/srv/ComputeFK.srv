@@ -1,0 +1,19 @@
+# Forward kinematics of one group, optionally with a collision check.
+string group
+string[] joint_names      # empty = the group's joint order
+float64[] positions
+string working_frame      # empty = the group's base link
+string tcp_frame          # empty = the group's first tip link
+bool check_collision
+float64 contact_distance  # m; report pairs closer than this (0 = only contacts)
+bool return_link_poses    # poses of the group's active links in root_link
+bool all_links            # with return_link_poses: every link of the environment (to draw the scene)
+---
+bool success
+string message
+geometry_msgs/Pose tcp_pose          # in working_frame
+string[] link_names
+geometry_msgs/Pose[] link_poses      # in GetKinematicsInfo root_link
+bool in_collision
+float64 min_distance
+tesseract_planning_kinematics_msgs/Contact[] contacts
